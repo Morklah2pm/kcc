@@ -22,6 +22,11 @@
 
 /* ── Mobile  ≤ 900px ──────────────────────────────────────────── */
 @media (max-width: 900px) {
+  #nav { padding-block: 12px; }
+  #nav.scrolled { padding-block: 8px; }
+  .nav-logo-img { height: 40px; }
+  #nav.scrolled .nav-logo-img { height: 34px; }
+  .footer-logo-img { height: 48px; }
 
   /* Show hamburger, hide desktop nav */
   .nav-links  { display: none; }
@@ -73,6 +78,11 @@
 
 /* ── Small mobile  ≤ 600px ────────────────────────────────────── */
 @media (max-width: 600px) {
+  #nav { padding-block: 10px; }
+  #nav.scrolled { padding-block: 7px; }
+  .nav-logo-img { height: 36px; }
+  #nav.scrolled .nav-logo-img { height: 32px; }
+  .footer-logo-img { height: 44px; margin-bottom: 12px; }
 
   :root { --section-pad: 80px; }
 

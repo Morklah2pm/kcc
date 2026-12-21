@@ -11,7 +11,7 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 28px var(--gutter);
+  padding: 8px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -26,7 +26,7 @@
   background: rgba(10, 10, 10, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  padding: 18px var(--gutter);
+  padding: 10px var(--gutter);
   border-bottom: 1px solid rgba(201, 169, 110, 0.1);
 }
 
@@ -48,7 +48,7 @@
 }
 
 .nav-logo-img {
-  height: 52px;
+  height: 50px;
   width: auto;
   display: block;
   /* Keep logo crisp on all screens */
@@ -56,14 +56,14 @@
 }
 
 /* On scroll — slightly smaller logo */
-#nav.scrolled .nav-logo-img { height: 42px; transition: height var(--transition-fast); }
+#nav.scrolled .nav-logo-img { height: 36px; transition: height var(--transition-fast); }
 
 /* Footer logo */
 .footer-logo-img {
-  height: 72px;
+  height: 70px;
   width: auto;
   display: block;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 /* Fallback: keep old .nav-logo text style if SVG fails to load */
