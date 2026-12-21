@@ -1,0 +1,207 @@
+/* =============================================================
+   NAVIGATION.CSS
+   Fixed top nav, logo, desktop links, reserve CTA,
+   hamburger button, and full-screen mobile drawer.
+   ============================================================= */
+
+/* ── Main nav bar ─────────────────────────────────────────────── */
+#nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 28px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition:
+    background       var(--transition-fast),
+    padding          var(--transition-fast),
+    backdrop-filter  var(--transition-fast);
+}
+
+/* Frosted-glass state applied by JS on scroll */
+#nav.scrolled {
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 18px var(--gutter);
+  border-bottom: 1px solid rgba(201, 169, 110, 0.1);
+}
+
+/* ── Logo ─────────────────────────────────────────────────────── */
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  color: var(--cream);
+  flex-shrink: 0;
+}
+/* ── Logo image (SVG file) ────────────────────────────────────── */
+.nav-logo-link {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.nav-logo-img {
+  height: 52px;
+  width: auto;
+  display: block;
+  /* Keep logo crisp on all screens */
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* On scroll — slightly smaller logo */
+#nav.scrolled .nav-logo-img { height: 42px; transition: height var(--transition-fast); }
+
+/* Footer logo */
+.footer-logo-img {
+  height: 72px;
+  width: auto;
+  display: block;
+  margin-bottom: 16px;
+}
+
+/* Fallback: keep old .nav-logo text style if SVG fails to load */
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  color: var(--cream);
+  flex-shrink: 0;
+}
+.nav-logo span { color: var(--gold); }
+
+/* Tagline beneath KCC letters */
+.nav-tagline {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.48rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  line-height: 1;
+  margin-top: 3px;
+}
+
+/* Footer logo tagline — slightly larger */
+#footer .nav-logo .nav-tagline {
+  font-size: 0.52rem;
+  margin-top: 4px;
+}
+
+/* ── Desktop links ────────────────────────────────────────────── */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav-links a {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(240, 236, 228, 0.75);
+  transition: color var(--transition-fast);
+  position: relative;
+}
+
+/* Underline slide-in on hover */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width var(--transition-fast);
+}
+.nav-links a:hover        { color: var(--cream); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ── Reserve CTA (top-right) ──────────────────────────────────── */
+.nav-reserve {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 11px 26px;
+  border: 1px solid rgba(201, 169, 110, 0.6);
+  color: var(--gold);
+  transition: var(--transition-fast);
+}
+.nav-reserve:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* ── Hamburger ────────────────────────────────────────────────── */
+.hamburger {
+  display: none;          /* shown at ≤900px via responsive.css  */
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--cream);
+  transition: var(--transition-fast);
+}
+
+/* Animated X state */
+.hamburger.active span:nth-child(1) { transform: rotate(45deg)  translate(4px,  4px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+/* ── Mobile fullscreen drawer ─────────────────────────────────── */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.98);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+
+  /* Hidden by default — toggled by JS */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+.mobile-nav.open { opacity: 1; pointer-events: all; }
+
+.mobile-nav a {
+  font-family: var(--serif);
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--cream);
+  letter-spacing: 0.05em;
+  transition: color var(--transition-fast);
+}
+.mobile-nav a:hover { color: var(--gold); }
+
+/* Reserve link at bottom of drawer */
+.mobile-nav .mobile-reserve {
+  margin-top: 16px;
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}

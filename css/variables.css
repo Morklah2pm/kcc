@@ -1,0 +1,44 @@
+/* =============================================================
+   VARIABLES.CSS
+   Design tokens: colours, fonts, timing, spacing.
+   Edit this file to retheme the entire site.
+   ============================================================= */
+
+:root {
+  /* ── Colour palette ───────────────────────────────────────── */
+  --black:        #0a0a0a;
+  --charcoal:     #141414;
+  --dark:         #1c1c1c;
+  --mid:          #2a2a2a;
+  --muted:        #3d3d3d;
+  --smoke:        #6b6b6b;
+  --ash:          #9a9a9a;
+  --silver:       #c8c8c8;
+  --cream:        #f0ece4;
+  --warm-white:   #faf7f2;
+
+  --gold:         #c9a96e;
+  --gold-light:   #e0c590;
+  --gold-dark:    #9a7a45;
+
+  --overlay:      rgba(10, 10, 10, 0.72);
+
+  /* Success / error states */
+  --success:      #7cba7c;
+  --error:        #ff6450;
+
+  /* ── Typography ───────────────────────────────────────────── */
+  --serif: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  --sans:  'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+
+  /* ── Motion ───────────────────────────────────────────────── */
+  --ease:         cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition:         0.6s var(--ease);
+  --transition-fast:    0.3s var(--ease);
+  --transition-slow:    1.0s var(--ease);
+
+  /* ── Spacing ──────────────────────────────────────────────── */
+  --section-pad:  120px;
+  --container-max: 1400px;
+  --gutter:       5vw;
+}
