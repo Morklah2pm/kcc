@@ -54,6 +54,21 @@
 .story-content h2  { margin: 16px 0 28px; }
 .story-body        { margin-bottom: 20px; }
 
+.philosophy-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 12px;
+}
+.philosophy-pillar h3 {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+.philosophy-pillar .body-text { font-size: 0.78rem; }
+
 /* Stat counters */
 .story-stats {
   display: grid;
